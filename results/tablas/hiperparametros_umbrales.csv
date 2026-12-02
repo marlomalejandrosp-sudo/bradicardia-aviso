@@ -1,0 +1,9 @@
+modelo,umbral,max_depth,min_samples_leaf,alpha,C,n_neighbors,weights
+Regla 80 % (ponderada),0.8000,,,,,,
+Regla 80 % (sin pesos),0.8000,,,,,,
+Puntuación ponderada (umbral ajustado),0.2857,,,,,,
+Árbol de decisión,0.3133,8.0000,20.0000,,,,
+Naïve Bayes,0.0813,,,0.1000,,,
+Regresión logística,0.2978,,,,1.0000,,
+Random Forest,0.3446,8.0000,5.0000,,,,
+k-NN,0.1176,,,,,51.0000,uniform

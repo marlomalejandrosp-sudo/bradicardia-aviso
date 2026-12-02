@@ -1,0 +1,25 @@
+# Dependencias del proyecto (versiones fijas para garantizar la reproducibilidad).
+# Probado con Python 3.12.10 en Windows 11.
+
+# Núcleo del experimento
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.3
+joblib==1.5.1
+
+# Cuaderno de Jupyter
+jupyter==1.1.1
+nbconvert==7.16.6
+ipykernel==6.29.5
+
+# Demo
+streamlit==1.45.1
+
+# Pruebas
+pytest==8.3.5
+
+# Generación del informe (.docx) y la presentación (.pptx)
+python-docx==1.1.2
+python-pptx==1.0.2

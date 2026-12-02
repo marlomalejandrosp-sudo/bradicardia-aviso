@@ -1,0 +1,16 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Archivos temporales de Office
+~$*
+
+# Sistema
+Thumbs.db
+.DS_Store
+
+# Intermedio del PDF (rutas locales a las figuras)
+informe/informe.html

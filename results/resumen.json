@@ -1,0 +1,19 @@
+{
+  "n_total": 5000,
+  "n_entrenamiento": 4000,
+  "n_test": 1000,
+  "prevalencia_total": 0.205,
+  "mejor_modelo": "Regresión logística",
+  "criterio_seleccion": "mayor sensibilidad media en validación cruzada (umbral con especificidad >= 0.7); desempate por AUC-ROC",
+  "mcnemar_mejor_vs_regla80": {
+    "b_mejor_acierta_base_falla": 189,
+    "c_base_acierta_mejor_falla": 221,
+    "p_valor": 0.1256707966074083
+  },
+  "mcnemar_solo_positivos": {
+    "n_positivos_test": 205,
+    "b_mejor_detecta_base_no": 189,
+    "c_base_detecta_mejor_no": 0,
+    "p_valor": 2.5489470578119236e-57
+  }
+}
