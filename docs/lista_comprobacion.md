@@ -5,7 +5,7 @@ Revisada el 02-12-2026.
 | # | Requisito | Estado | Dónde |
 |---|---|---|---|
 | 1 | Informe en .docx | ✅ índice con campo TOC, listas que reinician en 1 | `informe/informe_v2.docx` |
-| 2 | Informe en PDF | ✅ 18 páginas, 7 figuras, índice con páginas | `informe/informe_v2.pdf` |
+| 2 | Informe en PDF | ✅ 19 páginas, 7 figuras, índice con páginas | `informe/informe_v2.pdf` |
 | 3 | Portada | ✅ | Informe, portada |
 | 4 | Introducción con el papel de la IA | ✅ | Informe §1 |
 | 5 | Modelación (REAS, entorno, formulación, línea base) | ✅ | Informe §2.1 |
@@ -23,7 +23,7 @@ Revisada el 02-12-2026.
 | 17 | Redacción como aviso de riesgo, nunca diagnóstico, con advertencia | ✅ | Informe, demo, README, presentación |
 | 18 | Cuaderno Jupyter más scripts | ✅ el cuaderno se ejecuta sin errores | `notebooks/experimento.ipynb` |
 | 19 | Demo Streamlit con dos pestañas que carga el joblib sin reentrenar | ✅ probada con dos casos | `app/streamlit_app.py` |
-| 20 | Presentación .pptx | ✅ 16 diapositivas, poco texto, discurso en las notas | `presentacion/presentacion_v2.pptx` |
+| 20 | Presentación .pptx | ✅ 17 diapositivas (incluye comparación de algoritmos), poco texto, discurso en las notas | `presentacion/presentacion_v2.pptx` |
 | 21 | README con 12 secciones en el orden pedido | ✅ | `README.md` |
 | 22 | Pruebas automáticas | ✅ 7 de 7 pasan | `tests/` |
 

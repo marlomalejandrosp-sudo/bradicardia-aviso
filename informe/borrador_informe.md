@@ -300,6 +300,20 @@ Los resultados en test coinciden con los de la validación cruzada, lo que indic
 
 **Los modelos aprendidos detectan entre el 86 % y el 94 % de los pacientes con riesgo.** El precio es emitir unos 220 avisos innecesarios entre 795 pacientes sin riesgo (especificidad ≈ 0,72), una consecuencia directa de dar prioridad a la sensibilidad. Por eso la precisión ronda 0,46: algo menos de la mitad de los avisos corresponden a pacientes con riesgo. Para una herramienta de cribado que solo recomienda consultar al médico, se consideró un intercambio aceptable.
 
+**Comparación de los algoritmos.** La Tabla 3 resume las ventajas y desventajas de cada algoritmo, según su funcionamiento (Russell y Norvig, 2004) y los resultados de las Tablas 1 y 2.
+
+Tabla 3. Ventajas y desventajas de los algoritmos comparados.
+
+| Algoritmo | Cómo decide | Ventajas | Desventajas |
+|---|---|---|---|
+| Árbol de decisión (§18.3) | Secuencia de preguntas sobre los atributos, elegidas por ganancia de información. | El más interpretable: se puede dibujar y seguir a mano. | Inestable y propenso al sobreajuste; necesita más datos. Menor sensibilidad (0,859 en validación cruzada). |
+| Bayes ingenuo (§20.2) | Regla de Bayes suponiendo atributos independientes dada la clase. | Muy rápido; aprende con pocos datos; adecuado para respuestas sí/no. | La independencia no se cumple, así que sus probabilidades son extremas (umbral 0,081), aunque ordena bien a los pacientes. |
+| **Regresión logística** (§20.5) | Suma ponderada de las entradas transformada en probabilidad por la función sigmoide. | Mayor sensibilidad (0,922 en validación cruzada); pesos interpretables; probabilidades razonables; modelo pequeño y rápido. | Solo capta efectos que se suman; las interacciones entre síntomas tendrían que añadirse explícitamente. |
+| Random Forest (§18.4) | Votación de 300 árboles entrenados sobre muestras distintas. | Corrige la inestabilidad del árbol y capta interacciones. | Más lento; no se puede interpretar como un único árbol. No mejoró a la regresión logística. |
+| k-NN (§20.4) | Clase mayoritaria de los 51 pacientes más parecidos. | Sin suposiciones sobre la forma de los datos; mayor especificidad (0,764 en test). | Menor sensibilidad (0,898 en test); guarda todos los datos y compara con todos en cada predicción; no explica sus decisiones. |
+
+**Por qué la regresión logística.** Se eligió por el criterio fijado de antemano: la mayor sensibilidad media en validación cruzada (0,922, frente a 0,916 de Bayes ingenuo y de Random Forest). En el test también quedó primera (sensibilidad 0,937; AUC-ROC 0,920). Su ventaja tiene una explicación: en estos datos cada síntoma y cada factor aumentan el riesgo por su cuenta, y un modelo que suma pesos encaja con esa estructura, de modo que los modelos más flexibles no tienen nada adicional que aprender. Además, es interpretable, rápida y fácil de trasladar a una aplicación. Sin embargo, la diferencia con Bayes ingenuo y Random Forest es menor que la desviación entre pasadas (± 0,026), por lo que los tres tienen un rendimiento prácticamente equivalente: la regresión logística es la mejor según el criterio establecido y, ante un empate práctico, la más conveniente por su sencillez. Esta conclusión es válida para los datos sintéticos de este trabajo; con datos reales la comparación debería repetirse.
+
 **El árbol de decisión es el modelo más débil.** Las curvas de aprendizaje (Figura 5) muestran que la regresión logística y Naïve Bayes se estabilizan con unos 1000 ejemplos, mientras que el árbol sigue mejorando al aumentar el entrenamiento. Es lo esperable: el árbol divide los datos en regiones y necesita más ejemplos por región. A cambio, es el modelo más fácil de explicar (Figura 6). Su primera prueba es la edad (≤ 50,5 años) y las siguientes son el mareo, el desmayo y los antecedentes cardíacos.
 
 ![Figura 5. Curvas de aprendizaje (AUC-ROC en validación frente al número de ejemplos de entrenamiento).](../results/figuras/curva_aprendizaje.png)

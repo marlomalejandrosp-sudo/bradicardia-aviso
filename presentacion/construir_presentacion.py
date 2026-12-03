@@ -361,6 +361,48 @@ sensibilidad, y para una herramienta que solo recomienda ir al médico es acepta
 # ==========================================================================
 # 8-11. Figuras: una idea por diapositiva
 # ==========================================================================
+# ==========================================================================
+# 8. Comparación de algoritmos: ventajas y desventajas
+# ==========================================================================
+cv_tab = pd.read_csv(TAB / "validacion_cruzada.csv").set_index("modelo")
+sens_cv = cv_tab["sensibilidad_media"]
+d = diapositiva("Comparación de algoritmos")
+tabla(d, [["Algoritmo", "Ventaja", "Desventaja"],
+          ["Árbol de decisión", "El más fácil de explicar", "Inestable; el de menor sensibilidad"],
+          ["Bayes ingenuo", "Rápido; aprende con pocos datos", "Probabilidades exageradas"],
+          ["Regresión logística", "Más sensibilidad; pesos interpretables",
+           "Solo capta efectos que se suman"],
+          ["Random Forest", "Corrige la inestabilidad del árbol", "Lento y poco explicable"],
+          ["k-NN", "Menos falsas alarmas", "Menos sensibilidad; guarda todos los datos"]],
+      1.2, 3.8, [7.2, 12.1, 12.1], alto_fila=1.55, tam=20,
+      resaltar={3: VERDE_CLARO})
+caja(d, 1.2, 14.6, ANCHO - 2.4, 2.6,
+     ["Logística, Bayes ingenuo y Random Forest casi empatan;",
+      "gana la logística por sensibilidad en validación cruzada"],
+     tam=24, color=AZUL, negrita=True, alinear=PP_ALIGN.CENTER, espacio=2)
+desv_lr = cv_tab.loc[MEJOR, "sensibilidad_desv"]
+f_kn = test.loc["k-NN"]
+notas(d, f"""Comparo los cinco algoritmos con sus ventajas y desventajas. El árbol de decisión es el
+más fácil de explicar, porque se puede dibujar y seguir a mano, pero es inestable, necesita
+muchos datos y fue el de menor sensibilidad: {coma(sens_cv['Árbol de decisión'])} en validación
+cruzada. Bayes ingenuo es muy rápido y aprende con pocos datos, pero supone que los síntomas son
+independientes dada la clase, lo que no es cierto; por eso sus probabilidades salen exageradas,
+aunque ordena bien a los pacientes. La regresión logística suma un peso por cada respuesta y lo
+convierte en probabilidad con la función sigmoide: tuvo la mayor sensibilidad y sus pesos se
+pueden interpretar; su limitación es que solo capta efectos que se suman. Random Forest combina
+300 árboles y corrige su inestabilidad, pero es más lento y no se puede explicar como un árbol.
+k-NN fue el que dio menos falsas alarmas, especificidad {coma(f_kn['especificidad'])} en test,
+pero detecta menos pacientes con riesgo y tiene que guardar todos los datos.
+¿Por qué la regresión logística? Primero, por el criterio fijado de antemano: mayor sensibilidad
+media en validación cruzada, {coma(sens_cv[MEJOR])}, frente a {coma(sens_cv['Naïve Bayes'])} de
+Bayes ingenuo y {coma(sens_cv['Random Forest'])} de Random Forest. Segundo, porque en estos datos
+cada síntoma aumenta el riesgo por su cuenta, y un modelo que suma pesos encaja con esa forma.
+Tercero, porque además es interpretable, rápida y fácil de llevar a una aplicación. Quiero ser
+honesto: las diferencias con Bayes ingenuo y Random Forest son menores que la variación entre
+pasadas, que es de {coma(desv_lr)}, así que los tres están prácticamente empatados. La logística es
+la mejor según el criterio fijado y, ante un empate, la más conveniente por sencilla. Y todo esto
+vale para estos datos sintéticos: con pacientes reales habría que repetir la comparación.""")
+
 ZONA = (1.2, ANCHO - 2.4)
 d = diapositiva("Curvas ROC y precisión-sensibilidad",
                 "La regla del 80 % es un único punto casi en el origen")
