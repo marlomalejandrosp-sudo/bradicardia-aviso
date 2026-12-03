@@ -12,5 +12,9 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
-# Intermedio del PDF (rutas locales a las figuras)
-informe/informe.html
+# Intermedio del PDF del informe (rutas locales a las figuras)
+informe/informe_v2.html
+
+# Vista previa aproximada de la presentación (se regenera; no se entrega)
+presentacion/vista_previa/
+presentacion/presentacion_v2_vista_previa.pdf

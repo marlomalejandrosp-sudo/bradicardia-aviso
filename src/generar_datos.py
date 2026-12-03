@@ -102,8 +102,12 @@ def _factor_edad(edad: np.ndarray) -> np.ndarray:
     return 0.85 + 0.30 * (edad - 18) / (90 - 18)
 
 
-def generar(n: int = N_PACIENTES, semilla: int = SEMILLA) -> pd.DataFrame:
-    """Genera ``n`` pacientes sintéticos. Mismo ``semilla`` => mismos datos."""
+def generar(n: int = N_PACIENTES, semilla: int = SEMILLA,
+            frac_asintomatica: float = FRAC_ASINTOMATICA) -> pd.DataFrame:
+    """Genera ``n`` pacientes sintéticos. Mismo ``semilla`` => mismos datos.
+
+    ``frac_asintomatica`` (por defecto 0,20) solo se cambia en el análisis de
+    sensibilidad (src/sensibilidad.py)."""
     rng = np.random.default_rng(semilla)
 
     # 1. Etiqueta primero.
@@ -120,7 +124,7 @@ def generar(n: int = N_PACIENTES, semilla: int = SEMILLA) -> pd.DataFrame:
 
     # 3. Subgrupo dentro de cada clase (fuente de solapamiento).
     otra_causa = (y == 0) & (rng.random(n) < FRAC_OTRA_CAUSA)
-    asintomatica = (y == 1) & (rng.random(n) < FRAC_ASINTOMATICA)
+    asintomatica = (y == 1) & (rng.random(n) < frac_asintomatica)
     subgrupo = np.select(
         [(y == 0) & ~otra_causa, otra_causa, asintomatica],
         [0, 1, 2],

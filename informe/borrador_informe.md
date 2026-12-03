@@ -267,7 +267,7 @@ Tabla 1. Validación cruzada de 5 pasadas sobre el entrenamiento (media ± desvi
 
 Según el criterio fijado, el mejor modelo es la **regresión logística**: tiene la mayor sensibilidad media (0,922). Las diferencias con Naïve Bayes y Random Forest son menores que la desviación entre pasadas, así que los tres modelos tienen, en la práctica, un rendimiento equivalente.
 
-![Figura 1. Sensibilidad frente a 1 − especificidad en validación cruzada (media ± desviación).](../results/figuras/validacion_cruzada.png)
+![Figura 1. Sensibilidad frente a 1 − especificidad en validación cruzada (media ± desviación). A la izquierda, la vista completa, con la regla del 80 % casi en el origen; a la derecha, una ampliación de los modelos aprendidos.](../results/figuras/validacion_cruzada.png)
 
 #### 2.5.3 Resultados en el conjunto de test
 
@@ -367,7 +367,8 @@ Requisitos: Python 3.12. Desde la carpeta raíz del proyecto:
 
 ```
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Linux y macOS (en lugar de la línea anterior)
 pip install -r requirements.txt
 python -m src.generar_datos
 python -m src.experimento

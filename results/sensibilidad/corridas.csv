@@ -1,0 +1,11 @@
+frac_asintomatica,semilla,mejor_modelo,orden_por_sensibilidad_cv,sens_test_regla80,sens_test_min_modelos,todos_superan_regla
+0.200000,1,Regresión logística,Regresión logística > Random Forest > Naïve Bayes > k-NN > Árbol de decisión,0.009901,0.821782,True
+0.200000,2,Regresión logística,Regresión logística > Naïve Bayes > Random Forest > k-NN > Árbol de decisión,0.009852,0.886700,True
+0.200000,3,Regresión logística,Regresión logística > Naïve Bayes > Random Forest > k-NN > Árbol de decisión,0.014493,0.859903,True
+0.200000,4,Regresión logística,Regresión logística > Random Forest > Naïve Bayes > k-NN > Árbol de decisión,0.014423,0.865385,True
+0.200000,5,Random Forest,Random Forest > Regresión logística > Naïve Bayes > k-NN > Árbol de decisión,0.009662,0.835749,True
+0.400000,1,Regresión logística,Regresión logística > Random Forest > Naïve Bayes > k-NN > Árbol de decisión,0.009901,0.801980,True
+0.400000,2,Regresión logística,Regresión logística > Random Forest > Naïve Bayes > k-NN > Árbol de decisión,0.009852,0.886700,True
+0.400000,3,Regresión logística,Regresión logística > Naïve Bayes > Random Forest > k-NN > Árbol de decisión,0.009662,0.811594,True
+0.400000,4,Regresión logística,Regresión logística > k-NN > Random Forest > Naïve Bayes > Árbol de decisión,0.004808,0.836538,True
+0.400000,5,Random Forest,Random Forest > Regresión logística > Naïve Bayes > k-NN > Árbol de decisión,0.009662,0.845411,True

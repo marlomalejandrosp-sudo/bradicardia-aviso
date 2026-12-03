@@ -83,8 +83,10 @@ El cuaderno `notebooks/experimento.ipynb` recorre los mismos pasos con explicaci
 Para regenerar los documentos:
 
 ```powershell
-python informe/construir_informe.py --pdf        # informe.docx e informe.pdf (el PDF se genera con Edge)
-python presentacion/construir_presentacion.py    # presentacion.pptx
+python informe/construir_informe.py --pdf                           # informe_v2.docx e informe_v2.pdf (PDF con Edge)
+python presentacion/construir_presentacion.py                       # presentacion_v2.pptx
+python presentacion/vista_previa.py presentacion/presentacion_v2.pptx   # vista previa aproximada (PNG y PDF)
+python -m src.sensibilidad                                          # opcional: análisis de sensibilidad
 ```
 
 ## Cómo usar la demo
@@ -119,7 +121,7 @@ Conjunto de test: 1000 pacientes, de los cuales 205 tienen riesgo. El umbral de 
 - **Prueba de McNemar sobre los pacientes con riesgo:** el modelo detecta 189 que la regla no detecta y la regla no detecta ninguno que el modelo no detecte (p ≈ 2,5·10⁻⁵⁷).
 - **Prueba de McNemar sobre la exactitud global:** la diferencia no es significativa (p = 0,126), porque decir «sin riesgo» a todos ya acierta el 79,5 %.
 
-Detalles en `informe/informe.pdf`.
+Detalles en `informe/informe_v2.pdf`. El análisis de sensibilidad (5 semillas y dos niveles de pacientes asintomáticos) está en `results/sensibilidad/`.
 
 ## Referencias
 

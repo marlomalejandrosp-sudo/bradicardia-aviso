@@ -115,16 +115,39 @@ def barras_metricas(tabla_test: pd.DataFrame) -> None:
 
 
 def validacion_cruzada(resultados: dict) -> None:
-    nombres = [BASE] + MODELOS_ML
-    fig, ax = plt.subplots(figsize=(7, 5))
-    for nombre in nombres:
+    """Dos paneles: vista completa (con las líneas base) y ampliación de los
+    modelos aprendidos, que quedan muy juntos."""
+    ajustada = "Puntuación ponderada (umbral ajustado)"
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.8),
+                                   gridspec_kw={"width_ratios": [1, 1.15]})
+
+    def punto(ax, nombre, etiqueta=None):
         cv = resultados[nombre]["cv"]
         ax.errorbar(1 - cv["especificidad"].mean(), cv["sensibilidad"].mean(),
                     xerr=cv["especificidad"].std(ddof=1), yerr=cv["sensibilidad"].std(ddof=1),
-                    fmt="o", ms=8, capsize=3, color=COLORES[nombre], label=nombre)
-    ax.set(xlabel="1 − especificidad", ylabel="Sensibilidad", xlim=(0, 0.6), ylim=(0, 1),
-           title="Validación cruzada de 5 pasadas (media ± desviación)")
-    ax.legend(fontsize=8, loc="lower right")
+                    fmt="o", ms=8, capsize=3, color=COLORES[nombre], label=etiqueta or nombre)
+
+    for nombre in [BASE, ajustada] + MODELOS_ML:
+        punto(ax1, nombre)
+    ax1.set(xlabel="1 − especificidad", ylabel="Sensibilidad", xlim=(-0.02, 0.6),
+            ylim=(-0.02, 1.02), title="Vista completa")
+    ax1.annotate("Regla del 80 %", xy=(0, 0.023), xytext=(0.12, 0.12), fontsize=9,
+                 color=TEXTO, arrowprops={"arrowstyle": "->", "color": TEXTO_2})
+    ax1.annotate("Modelos aprendidos\n(ampliados a la derecha)", xy=(0.29, 0.9),
+                 xytext=(0.3, 0.55), fontsize=9, color=TEXTO,
+                 arrowprops={"arrowstyle": "->", "color": TEXTO_2})
+    ax1.add_patch(plt.Rectangle((0.22, 0.82), 0.12, 0.14, fill=False, ls="--",
+                                ec=TEXTO_2, lw=1))
+
+    for nombre in MODELOS_ML:
+        punto(ax2, nombre)
+    ax2.set(xlabel="1 − especificidad", xlim=(0.22, 0.34), ylim=(0.82, 0.96),
+            title="Ampliación: modelos aprendidos")
+    ax2.legend(fontsize=8, loc="lower right")
+    h, l = ax1.get_legend_handles_labels()
+    fig.legend(h[:2], l[:2], loc="lower center", ncol=2, fontsize=8, bbox_to_anchor=(0.3, -0.04))
+    fig.suptitle("Validación cruzada de 5 pasadas (media ± desviación)", fontsize=12)
+    fig.tight_layout()
     _guardar(fig, "validacion_cruzada.png")
 
 
@@ -147,10 +170,10 @@ def curva_aprendizaje(resultados: dict, X_ent, y_ent, cv) -> None:
 
 def arbol(resultados: dict) -> None:
     clf = resultados["Árbol de decisión"]["modelo"].named_steps["clf"]
-    fig, ax = plt.subplots(figsize=(22, 7.5))
-    plot_tree(clf, feature_names=ENTRADAS, class_names=["Sin riesgo", "Riesgo"], max_depth=3,
-              filled=True, rounded=True, impurity=False, proportion=True, fontsize=7, ax=ax)
-    ax.set_title("Árbol de decisión aprendido (primeros 3 niveles)")
+    fig, ax = plt.subplots(figsize=(13, 6.5))
+    plot_tree(clf, feature_names=ENTRADAS, class_names=["Sin riesgo", "Riesgo"], max_depth=2,
+              filled=True, rounded=True, impurity=False, proportion=True, fontsize=10, ax=ax)
+    ax.set_title("Árbol de decisión aprendido (primeros niveles)")
     _guardar(fig, "arbol_decision.png")
 
 

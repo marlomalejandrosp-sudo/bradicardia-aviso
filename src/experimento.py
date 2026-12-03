@@ -58,14 +58,15 @@ def _metricas_por_pasada(y, score, umbral, pasadas) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
-def ejecutar() -> dict:
-    df = cargar_datos()
+def evaluar(df: pd.DataFrame, semilla: int = SEMILLA, verbose: bool = True) -> dict:
+    """Pasos 1-4 del protocolo sobre `df` (sin guardar nada). Lo usan
+    ejecutar() y el análisis de sensibilidad (src/sensibilidad.py)."""
     X, y = df[ENTRADAS], df[SALIDA].to_numpy()
     X_ent, X_test, y_ent, y_test = train_test_split(
-        X, y, test_size=0.20, stratify=y, random_state=SEMILLA)
+        X, y, test_size=0.20, stratify=y, random_state=semilla)
     X_ent, X_test = X_ent.reset_index(drop=True), X_test.reset_index(drop=True)
 
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEMILLA)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=semilla)
     pasadas = list(cv.split(X_ent, y_ent))
 
     resultados = {}  # nombre -> datos del modelo
@@ -87,8 +88,9 @@ def ejecutar() -> dict:
     }
 
     # --- Modelos de aprendizaje ---------------------------------------------
-    for nombre, (pipeline, rejilla) in definir_modelos(SEMILLA).items():
-        print(f"Entrenando: {nombre} ...", flush=True)
+    for nombre, (pipeline, rejilla) in definir_modelos(semilla).items():
+        if verbose:
+            print(f"Entrenando: {nombre} ...", flush=True)
         busqueda = GridSearchCV(pipeline, rejilla, scoring="roc_auc", cv=cv, n_jobs=-1)
         busqueda.fit(X_ent, y_ent)
         oof = cross_val_predict(clone(busqueda.best_estimator_), X_ent, y_ent,
@@ -125,6 +127,18 @@ def ejecutar() -> dict:
         m = metricas.calcular(y_test, r["pred_test"], r["score_test"])
         filas_test.append({"modelo": nombre, "umbral": r["umbral"], **m})
     tabla_test = pd.DataFrame(filas_test)
+    return {"resultados": resultados, "tabla_cv": tabla_cv, "tabla_test": tabla_test,
+            "mejor": mejor, "X_ent": X_ent, "y_ent": y_ent, "y_test": y_test, "cv": cv,
+            "n_ent": len(y_ent), "n_test": len(y_test), "prevalencia": float(y.mean())}
+
+
+def ejecutar() -> dict:
+    df = cargar_datos()
+    ev = evaluar(df)
+    resultados, tabla_cv, tabla_test, mejor = (ev["resultados"], ev["tabla_cv"],
+                                               ev["tabla_test"], ev["mejor"])
+    X_ent, y_ent, y_test, cv = ev["X_ent"], ev["y_ent"], ev["y_test"], ev["cv"]
+    y = df[SALIDA].to_numpy()
 
     # --- McNemar: mejor modelo frente a la regla del 80 % ---------------------
     acierto_mejor = resultados[mejor]["pred_test"] == y_test
@@ -140,11 +154,11 @@ def ejecutar() -> dict:
     p_mcnemar_pos = binomtest(min(b_pos, c_pos), b_pos + c_pos, 0.5).pvalue if b_pos + c_pos else 1.0
 
     # --- Guardar tablas, figuras y modelo -------------------------------------
-    tabla_cv.to_csv(DIR_TABLAS / "validacion_cruzada.csv", index=False, float_format="%.4f")
-    tabla_test.to_csv(DIR_TABLAS / "test.csv", index=False, float_format="%.4f")
+    tabla_cv.to_csv(DIR_TABLAS / "validacion_cruzada.csv", index=False, float_format="%.6f")
+    tabla_test.to_csv(DIR_TABLAS / "test.csv", index=False, float_format="%.6f")
     pd.DataFrame([{"modelo": n, "umbral": r["umbral"], **r["hiperparametros"]}
                   for n, r in resultados.items()]).to_csv(
-        DIR_TABLAS / "hiperparametros_umbrales.csv", index=False, float_format="%.4f")
+        DIR_TABLAS / "hiperparametros_umbrales.csv", index=False, float_format="%.6f")
     _tabla_markdown(tabla_cv, tabla_test)
 
     figuras.generar_todas(resultados, y_test, X_ent, y_ent, cv, mejor)

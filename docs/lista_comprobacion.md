@@ -4,8 +4,8 @@ Revisada el 02-12-2026.
 
 | # | Requisito | Estado | Dónde |
 |---|---|---|---|
-| 1 | Informe en .docx | ✅ | `informe/informe.docx` |
-| 2 | Informe en PDF | ✅ 19 páginas, 7 figuras | `informe/informe.pdf` |
+| 1 | Informe en .docx | ✅ índice con campo TOC, listas que reinician en 1 | `informe/informe_v2.docx` |
+| 2 | Informe en PDF | ✅ 18 páginas, 7 figuras, índice con páginas | `informe/informe_v2.pdf` |
 | 3 | Portada | ✅ | Informe, portada |
 | 4 | Introducción con el papel de la IA | ✅ | Informe §1 |
 | 5 | Modelación (REAS, entorno, formulación, línea base) | ✅ | Informe §2.1 |
@@ -23,11 +23,11 @@ Revisada el 02-12-2026.
 | 17 | Redacción como aviso de riesgo, nunca diagnóstico, con advertencia | ✅ | Informe, demo, README, presentación |
 | 18 | Cuaderno Jupyter más scripts | ✅ el cuaderno se ejecuta sin errores | `notebooks/experimento.ipynb` |
 | 19 | Demo Streamlit con dos pestañas que carga el joblib sin reentrenar | ✅ probada con dos casos | `app/streamlit_app.py` |
-| 20 | Presentación .pptx | ✅ 14 diapositivas con resultados reales | `presentacion/presentacion.pptx` |
+| 20 | Presentación .pptx | ✅ 16 diapositivas, poco texto, discurso en las notas | `presentacion/presentacion_v2.pptx` |
 | 21 | README con 12 secciones en el orden pedido | ✅ | `README.md` |
 | 22 | Pruebas automáticas | ✅ 7 de 7 pasan | `tests/` |
 
 ## Pendiente del autor
 
-- Revisar visualmente `presentacion/presentacion.pptx`. No se pudo previsualizar automáticamente porque la licencia de Office ha caducado.
+- Revisar `presentacion/presentacion_v2.pptx` en PowerPoint: solo se revisó con una vista previa aproximada (`presentacion/vista_previa.py`) porque la licencia de Office ha caducado.
 - Opcional: distribución real de edad y sexo; versión en Flutter.
