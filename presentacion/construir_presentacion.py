@@ -190,8 +190,14 @@ def flujo(d, pasos, y, alto=3.0, x0=1.5, ancho_total=ANCHO - 3.0, tam=19, color=
                   GRIS)
 
 
+NOTAS_DETALLADAS: list[str] = []
+
+
 def notas(d, texto):
-    d.notes_slide.notes_text_frame.text = " ".join(texto.split())
+    """Guarda el discurso detallado de la diapositiva. No va a la presentación:
+    se escribe en presentacion/notas_detalladas.md (las notas del orador del
+    .pptx son las versiones cortas de NOTAS_CORTAS, al final del script)."""
+    NOTAS_DETALLADAS.append(" ".join(texto.split()))
 
 
 # ==========================================================================
@@ -571,6 +577,86 @@ caja(d, 3, 10, ANCHO - 6, 4, [
     "ni sustituye a un profesional de la salud."], tam=22, color=BLANCO, alinear=PP_ALIGN.CENTER)
 notas(d, """Muchas gracias. Recuerdo que es un proyecto académico con datos sintéticos: no es una
 herramienta de diagnóstico. Quedo a su disposición para las preguntas.""")
+
+# ==========================================================================
+# Notas del orador: versión corta, con palabras sencillas (una idea por
+# diapositiva). Las cifras se leen de results/, como en el resto del script.
+# ==========================================================================
+fn_mejor = int(f_m["FN"])
+NOTAS_CORTAS = [
+    ("Portada",
+     "Hice un programa que avisa a una persona si tiene riesgo de bradicardia, a partir de un "
+     "cuestionario. Comparé varios métodos de IA con la regla del 80 % que pide el enunciado."),
+    ("La problemática",
+     "Bradicardia es cuando el corazón late menos de 60 veces por minuto en reposo. Los síntomas "
+     "(mareo, cansancio, desmayo) son comunes y la gente no va al médico a tiempo."),
+    ("Papel de la IA",
+     "La IA no diagnostica: solo avisa del riesgo. Aprende de ejemplos (aprendizaje supervisado). "
+     "Lo más importante es la sensibilidad: no dejar sin aviso a quien tiene riesgo."),
+    ("Línea base: la regla del 80 %",
+     "Es la idea del enunciado: avisar si la persona tiene el 80 % de los síntomas. Cada síntoma "
+     "tiene un peso. Problema: si falta solo el desmayo, ya no avisa."),
+    ("Datos",
+     f"No existen datos reales de cuestionarios, así que creé {resumen['n_total']} pacientes "
+     "sintéticos. Primero decido quién tiene riesgo y después le pongo síntomas, con ruido. "
+     "Nunca uso la regla del 80 % para crearlos, para que la comparación sea justa."),
+    ("Modelos y protocolo",
+     "Probé 5 algoritmos del libro. Entrené con el 80 % de los datos y probé con el 20 % "
+     "restante, una sola vez. Elegí el umbral para tener mucha sensibilidad sin pasar de un "
+     "30 % de falsas alarmas."),
+    ("Resultados en test",
+     f"La regla avisa a {vp_regla} de {n_pos} pacientes con riesgo. La regresión logística avisa "
+     f"a {vp_mejor}. El precio son unas {int(f_m['FP'])} falsas alarmas, aceptable porque solo le "
+     "decimos que vaya al médico."),
+    ("Comparación de algoritmos",
+     "Árbol: fácil de explicar, pero el peor. Bayes ingenuo: rápido, pero sus porcentajes son "
+     "exagerados. Regresión logística: la de más sensibilidad y fácil de interpretar. Random "
+     "Forest: bueno, pero lento y difícil de explicar. k-NN: menos falsas alarmas, pero detecta "
+     "menos. Gana la logística, aunque casi empata con Bayes y Random Forest. Ganó porque cada "
+     "síntoma suma riesgo por su cuenta, y eso es justo lo que hace este modelo."),
+    ("Curvas ROC",
+     "Cada curva es un modelo. La regla del 80 % es un solo punto pegado al cero: casi no avisa "
+     "a nadie."),
+    ("Matrices de confusión",
+     f"Abajo a la izquierda están los pacientes con riesgo sin aviso: {fn_regla} con la regla y "
+     f"{fn_mejor} con la regresión logística."),
+    ("Pesos de la regresión logística",
+     "Lo que más sube el riesgo es el desmayo, la enfermedad del corazón, la edad y los "
+     "medicamentos. Hacer deporte lo baja. Tiene sentido."),
+    ("Curvas de aprendizaje",
+     "La logística y Bayes aprenden rápido: con unos 1000 ejemplos ya les basta. El árbol "
+     "necesita más datos."),
+    ("Prueba de McNemar",
+     f"Entre los pacientes con riesgo, el modelo detecta {mp['b_mejor_detecta_base_no']} que la "
+     f"regla no detecta, y nunca al revés. Si miro el total de aciertos no hay diferencia "
+     f"(p = {coma(mc['p_valor'])}), porque decir «sin riesgo» a todos ya acierta el "
+     f"{coma(acierto_trivial * 100, 1)} %. Por eso la sensibilidad es la métrica correcta."),
+    ("Demostración",
+     "Esta es la app real. La persona marca sus síntomas y la app dice si tiene riesgo. Usa el "
+     "modelo ya entrenado y siempre dice que no es un diagnóstico."),
+    ("Proyecto de programación",
+     f"El código va en pasos: generar datos, entrenar, resultados y app. Siempre da los mismos "
+     f"números (semilla 42) y tiene {n_pruebas} pruebas automáticas."),
+    ("Conclusiones y recomendaciones",
+     f"La regla del 80 % no sirve para avisar a tiempo. Los modelos detectan entre el "
+     f"{pct(sens_ml.min())} y el {pct(sens_ml.max())} de los casos. El mejor es la regresión "
+     "logística. Recomiendo probarlo con pacientes reales y fijar el umbral con médicos."),
+    ("Gracias",
+     "Es un trabajo académico con datos sintéticos, no un diagnóstico. Gracias; quedo atento a "
+     "sus preguntas."),
+]
+assert len(NOTAS_CORTAS) == len(prs.slides) == len(NOTAS_DETALLADAS), \
+    (len(NOTAS_CORTAS), len(prs.slides), len(NOTAS_DETALLADAS))
+for diapo, (_, texto) in zip(prs.slides, NOTAS_CORTAS):
+    diapo.notes_slide.notes_text_frame.text = texto
+
+# El discurso detallado se conserva aparte, para estudiar.
+lineas = ["# Notas detalladas de la presentación", "",
+          "Versión larga del discurso de cada diapositiva. En `presentacion_v2.pptx` van las "
+          "notas cortas.", ""]
+for k, ((titulo, _), texto) in enumerate(zip(NOTAS_CORTAS, NOTAS_DETALLADAS), 1):
+    lineas += [f"## {k}. {titulo}", "", texto, ""]
+(SALIDA.parent / "notas_detalladas.md").write_text("\n".join(lineas), encoding="utf-8")
 
 prs.save(SALIDA)
 print(f"Guardado: {SALIDA} ({len(prs.slides)} diapositivas)")
