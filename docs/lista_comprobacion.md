@@ -5,7 +5,7 @@ Revisada el 02-12-2026.
 | # | Requisito | Estado | Dónde |
 |---|---|---|---|
 | 1 | Informe en .docx | ✅ índice con campo TOC, listas que reinician en 1 | `informe/informe_v2.docx` |
-| 2 | Informe en PDF | ✅ 19 páginas, 7 figuras, índice con páginas | `informe/informe_v2.pdf` |
+| 2 | Informe en PDF | ✅ 20 páginas, 7 figuras, índice con páginas, análisis de sensibilidad | `informe/informe_v2.pdf` |
 | 3 | Portada | ✅ | Informe, portada |
 | 4 | Introducción con el papel de la IA | ✅ | Informe §1 |
 | 5 | Modelación (REAS, entorno, formulación, línea base) | ✅ | Informe §2.1 |

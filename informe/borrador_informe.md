@@ -175,6 +175,7 @@ El código se organiza en módulos con una responsabilidad cada uno. Las depende
 | `src/metricas.py` | Métricas y elección del umbral de decisión. | — |
 | `src/experimento.py` | Protocolo completo del experimento (RF3, RF4). | `results/tablas/*.csv`, `results/resumen.json`, `models/mejor_modelo.joblib` |
 | `src/figuras.py` | Gráficas del experimento. | `results/figuras/*.png` |
+| `src/sensibilidad.py` | Análisis de sensibilidad: repite el protocolo con otras semillas y niveles de ruido. | `results/sensibilidad/` |
 | `app/streamlit_app.py` | Demostración interactiva (RF5). | — |
 | `notebooks/experimento.ipynb` | Recorrido explicado del experimento. | — |
 | `tests/` | Pruebas automáticas. | — |
@@ -342,8 +343,10 @@ Como la métrica prioritaria es la sensibilidad, se aplicó la misma prueba **so
 #### 2.5.6 Limitaciones del experimento
 
 - **Validez externa:** los datos son sintéticos. Las cifras miden qué tan bien recuperan los algoritmos el modelo generativo, no su rendimiento con pacientes reales.
-- **Un solo conjunto de datos y una sola semilla:** no se estudió la variabilidad frente a otros supuestos de generación.
+- **Un solo modelo generativo:** el análisis de sensibilidad (a continuación) varía la semilla y la proporción de pacientes asintomáticos, pero no el resto de probabilidades del generador.
 - **Restricción de especificidad mínima:** el valor de 0,70 es una elección del autor. Otro valor cambiaría el equilibrio entre avisos perdidos y falsas alarmas.
+
+**Análisis de sensibilidad.** Para comprobar la robustez de las conclusiones, el protocolo completo se repitió con cinco semillas distintas y con dos niveles de ruido: 20 % y 40 % de pacientes con riesgo asintomáticos (`src/sensibilidad.py`; resultados en `results/sensibilidad/`). En todas las corridas, todos los modelos aprendidos superaron a la regla del 80 %, cuya sensibilidad media en test fue de 0,012 y 0,009, respectivamente. Con un 40 % de asintomáticos, la sensibilidad de los modelos bajó (regresión logística: 0,919 → 0,886; AUC-ROC: 0,912 → 0,892), pero el orden se mantuvo. La regresión logística fue elegida en 8 de las 10 corridas (Random Forest en las otras 2) y el árbol de decisión quedó último en todas. La conclusión principal no depende, por tanto, de la semilla ni de este nivel de ruido.
 
 ---
 
